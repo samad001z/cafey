@@ -98,6 +98,7 @@ export default function CustomerProfile() {
                   console.error('Sign out failed:', error)
                 })
               }}
+              aria-label="Log out"
             >
               <LogOut size={16} /> Logout
             </button>

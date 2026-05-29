@@ -1,0 +1,1 @@
+## 2024-05-15 - Missing ARIA Labels on Icon-only Close Buttons\n**Learning:** Icon-only close buttons (like "x") are a common pattern that frequently misses an accessible name, making them unreadable or confusing to screen reader users.\n**Action:** Add an `aria-label` to the close button in `Admin Dashboard`.

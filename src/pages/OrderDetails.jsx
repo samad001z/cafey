@@ -432,19 +432,21 @@ export default function OrderDetails() {
           <p>Search by order ID or phone, then follow live prep stage and table context.</p>
         </header>
 
-        <div className="od-search-row">
-          <label>
-            <Search size={16} />
+        <form className="od-search-row" onSubmit={(e) => { e.preventDefault(); trackByQuery(); }}>
+          <label htmlFor="tracking-input">
+            <Search size={16} aria-hidden="true" />
             <input
+              id="tracking-input"
+              aria-label="Enter Order ID or phone number to track"
               value={query}
               onChange={(event) => setQuery(event.target.value)}
               placeholder="Enter Order ID or phone number"
             />
           </label>
-          <button type="button" onClick={trackByQuery} disabled={loading}>
+          <button type="submit" disabled={loading}>
             {loading ? 'Tracking...' : 'Track'}
           </button>
-        </div>
+        </form>
 
         {trackingOrder ? (
           <section className="od-tracking-card">

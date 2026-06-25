@@ -1,0 +1,3 @@
+## 2024-06-25 - Form Submission with Icon Labels
+**Learning:** Found an input tracking form in `OrderDetails` relying purely on `onClick` handlers. When wrapping inputs in `<form>` for native submission, be mindful of purely icon-based labels. Adding `htmlFor` isn't enough for screen readers when the label visually only contains a purely decorative icon. `aria-label` must be added explicitly to the `<input>` element to provide a clear name, or the icon must have `aria-hidden="true"`.
+**Action:** Always verify label association for search/tracking inputs. Use native `<form>` tags over loose div-based structures. Add explicit `aria-label` when the visual label does not contain sufficient text.

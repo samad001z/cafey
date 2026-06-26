@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { Camera, QrCode, ScanLine, Search, ShoppingBag, Star, Store, X } from 'lucide-react'
+import { Camera, QrCode, ScanLine, Search, ShoppingBag, Star, Store, Trash2, X } from 'lucide-react'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
 import toast from 'react-hot-toast'
 import { supabase } from '../lib/supabase'
@@ -1665,7 +1665,20 @@ export default function MenuOrder() {
         </main>
 
         <aside className="mo-cart-sidebar">
-          <h2>Your Cart</h2>
+          <div className="mo-cart-header">
+            <h2>Your Cart</h2>
+            {cartItems.length > 0 && (
+              <button
+                type="button"
+                onClick={() => setCart({})}
+                aria-label="Clear cart"
+                className="mo-clear-cart-btn"
+                title="Clear Cart"
+              >
+                <Trash2 size={16} />
+              </button>
+            )}
+          </div>
 
           {!cartItems.length ? (
             <div className="mo-empty-cart">

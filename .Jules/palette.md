@@ -1,0 +1,3 @@
+## 2024-05-24 - Semantic Icon Only Control Buttons
+**Learning:** Using raw text characters (like "x") for icon-only control buttons breaks accessibility semantics, fails to scale well visually, and lacks context for screen readers without proper aria-labels.
+**Action:** Always strictly use semantic SVG icons (like those from lucide-react) combined with explicit `aria-label` attributes for icon-only control buttons to ensure full visual scaling and screen reader accessibility.

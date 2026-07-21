@@ -1,0 +1,3 @@
+## 2024-05-15 - Replace text characters with SVG icons for icon-only buttons
+**Learning:** Using raw text characters like "x" for icon-only buttons (like close buttons) is poorly accessible and scales badly visually. Screen readers might misinterpret it, and it lacks semantic meaning.
+**Action:** Always use semantic SVG icons (like `lucide-react`) combined with explicit `aria-label` attributes for icon-only control buttons to ensure accessibility semantics and proper visual scaling.

@@ -1,19 +1,33 @@
-# React + Vite
+# Qaffeine
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Full ordering and operations platform for a café chain. Customers order from a QR code at the table, pay online, and track their order. Staff run the kitchen queue, and owners manage menus, branches, and costs from one dashboard.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **QR table ordering.** Each table and branch has its own QR. Menu items support modifiers (size, milk, add-ons).
+- **Payments.** Razorpay with a server-first flow: orders are created and verified on the server, and a webhook confirms payment even if the customer closes the tab.
+- **Auth.** Phone OTP (Twilio) and Google sign-in through Supabase Auth, with separate customer, staff, and admin roles.
+- **Staff dashboard.** Real-time order queue per branch using Supabase Realtime.
+- **Admin dashboard.** Menu management, website content, and inventory with recipe costing so owners see real margins per item.
+- **Reservations and reviews.** Table bookings, post-order reviews, and Google reviews pulled onto the site.
+- **Multi-tenant by design.** Every table is scoped by branch and protected with Postgres row-level security.
 
-## React Compiler
+## Tech stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+| Layer | Tools |
+| --- | --- |
+| Frontend | React 19, Vite, React Router, Tailwind CSS, Framer Motion, Recharts |
+| API | Vercel serverless functions (Node) |
+| Data | Supabase Postgres, Auth, RLS policies |
+| Integrations | Razorpay, Twilio, Google Places |
 
-## Expanding the ESLint configuration
+## Project layout
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```
+src/pages     customer, staff, and admin screens
+api/          serverless endpoints: orders, otp, razorpay, reviews, staff
+supabase/     SQL migrations: schema, RLS, inventory costing, payments
+```
 
 ## Qaffeine Auth Setup
 

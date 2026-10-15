@@ -1,0 +1,3 @@
+## 2024-05-24 - Enable Enter key submission for single inputs
+**Learning:** Users naturally press "Enter" after typing into a single input field (like a manual table number entry). If the input is inside a `div` and uses an `onClick` button, the Enter key does nothing, causing frustration.
+**Action:** Always wrap single inputs and their associated submit buttons in a `<form>` element and use `type="submit"` on the button. This natively enables "Enter" key submission and improves accessibility semantics without needing custom `onKeyDown` handlers.

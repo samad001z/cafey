@@ -1511,6 +1511,7 @@ export default function MenuOrder() {
                 <button
                   type="button"
                   className={activeCategory === category ? 'active' : ''}
+                  aria-current={activeCategory === category ? 'true' : undefined}
                   onClick={() => {
                     setActiveCategory(category)
                     scrollToCategorySection(category)
@@ -1613,8 +1614,13 @@ export default function MenuOrder() {
                       <div className="mo-item-left">
                         <div className="mo-item-headline">
                           <h4>{item.name}</h4>
-                          <span className={`veg-dot ${item.is_veg ? 'veg' : 'non-veg'}`} />
-                          {isSoldOut ? <span className="mo-86-badge">86ed</span> : null}
+                          <span
+                            className={`veg-dot ${item.is_veg ? 'veg' : 'non-veg'}`}
+                            role="img"
+                            aria-label={item.is_veg ? 'Vegetarian' : 'Non-Vegetarian'}
+                            title={item.is_veg ? 'Vegetarian' : 'Non-Vegetarian'}
+                          />
+                          {isSoldOut ? <span className="mo-86-badge" aria-label="Currently Sold Out" title="Currently Sold Out">86ed</span> : null}
                         </div>
                         <p>{item.description || 'Freshly prepared and served with Qaffeine signature style.'}</p>
                         <div className="mo-item-meta">
@@ -1852,10 +1858,11 @@ export default function MenuOrder() {
               {checkoutStep === 1 ? (
                 <div className="mo-step-content">
                   <h3>Choose Order Type</h3>
-                  <div className="mo-type-toggle">
+                  <div className="mo-type-toggle" role="group" aria-label="Order Type">
                     <button
                       type="button"
                       className={orderType === 'dine_in' ? 'active' : ''}
+                      aria-pressed={orderType === 'dine_in'}
                       onClick={() => setOrderType('dine_in')}
                     >
                       Dine-In
@@ -1863,6 +1870,7 @@ export default function MenuOrder() {
                     <button
                       type="button"
                       className={orderType === 'takeaway' ? 'active' : ''}
+                      aria-pressed={orderType === 'takeaway'}
                       onClick={() => setOrderType('takeaway')}
                     >
                       Takeaway
@@ -1870,6 +1878,7 @@ export default function MenuOrder() {
                     <button
                       type="button"
                       className={orderType === 'table_order' ? 'active' : ''}
+                      aria-pressed={orderType === 'table_order'}
                       onClick={() => setOrderType('table_order')}
                     >
                       Table Order

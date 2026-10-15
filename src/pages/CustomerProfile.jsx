@@ -15,6 +15,7 @@ export default function CustomerProfile() {
   const { user, profile, role, signOut } = useAuth()
   const [recentOrders, setRecentOrders] = useState([])
   const [upcomingReservations, setUpcomingReservations] = useState([])
+  const [isLoading, setIsLoading] = useState(true)
 
   const fullName = useMemo(() => {
     return profile?.full_name || user?.user_metadata?.full_name || user?.user_metadata?.name || 'Customer'
@@ -56,6 +57,8 @@ export default function CustomerProfile() {
       } else {
         setUpcomingReservations(reservationsResp.data || [])
       }
+
+      setIsLoading(false)
     }
 
     loadDashboardData()
@@ -80,7 +83,7 @@ export default function CustomerProfile() {
       <section className="customer-shell">
         <header className="customer-head">
           <div className="identity">
-            <span className="avatar"><UserRound size={20} /></span>
+            <span className="avatar" aria-label="Customer Avatar"><UserRound size={20} aria-hidden="true" /></span>
             <div>
               <h1>{fullName}</h1>
               <p>{user?.email || '--'} · {role || 'customer'}</p>
@@ -88,34 +91,35 @@ export default function CustomerProfile() {
           </div>
 
           <div className="head-actions">
-            <Link className="cta" to="/menu-order"><Coffee size={16} /> New Order</Link>
-            <Link className="cta ghost" to="/reservations"><CalendarDays size={16} /> Reserve</Link>
+            <Link className="cta" to="/menu-order" aria-label="Place a new order"><Coffee size={16} aria-hidden="true" /> New Order</Link>
+            <Link className="cta ghost" to="/reservations" aria-label="Make a reservation"><CalendarDays size={16} aria-hidden="true" /> Reserve</Link>
             <button
               className="cta ghost"
               type="button"
+              aria-label="Log out of your account"
               onClick={() => {
                 signOut().catch((error) => {
                   console.error('Sign out failed:', error)
                 })
               }}
             >
-              <LogOut size={16} /> Logout
+              <LogOut size={16} aria-hidden="true" /> Logout
             </button>
           </div>
         </header>
 
-        <section className="metrics-row">
+        <section className="metrics-row" aria-live="polite" aria-busy={isLoading}>
           <article>
             <h3>Active Orders</h3>
-            <strong>{activeOrdersCount}</strong>
+            <strong>{isLoading ? '--' : activeOrdersCount}</strong>
           </article>
           <article>
             <h3>Recent Spend</h3>
-            <strong>₹{lifetimeSpend.toFixed(2)}</strong>
+            <strong>{isLoading ? '--' : `₹${lifetimeSpend.toFixed(2)}`}</strong>
           </article>
           <article>
             <h3>Upcoming Reservations</h3>
-            <strong>{upcomingReservations.length}</strong>
+            <strong>{isLoading ? '--' : upcomingReservations.length}</strong>
           </article>
           <article>
             <h3>Joined</h3>
@@ -123,14 +127,15 @@ export default function CustomerProfile() {
           </article>
         </section>
 
-        <section className="details-grid">
-          <article className="panel">
-            <h2><ReceiptText size={17} /> Recent Orders</h2>
-            {!recentOrders.length ? <p className="empty">No orders yet.</p> : null}
-            {recentOrders.length ? (
-              <div className="list">
+        <section className="details-grid" aria-live="polite" aria-busy={isLoading}>
+          <article className="panel" aria-labelledby="recent-orders-heading">
+            <h2 id="recent-orders-heading"><ReceiptText size={17} aria-hidden="true" /> Recent Orders</h2>
+            {isLoading ? <p className="empty">Loading orders...</p> : null}
+            {!isLoading && !recentOrders.length ? <p className="empty">No orders yet.</p> : null}
+            {!isLoading && recentOrders.length ? (
+              <div className="list" role="list">
                 {recentOrders.map((row) => (
-                  <div key={row.id} className="list-row">
+                  <div key={row.id} className="list-row" role="listitem">
                     <div>
                       <strong>#{row.id.slice(0, 8).toUpperCase()}</strong>
                       <p>{formatDateTime(row.created_at)} · {row.order_type || 'order'}</p>
@@ -145,13 +150,14 @@ export default function CustomerProfile() {
             ) : null}
           </article>
 
-          <article className="panel">
-            <h2><CalendarDays size={17} /> Reservations</h2>
-            {!upcomingReservations.length ? <p className="empty">No upcoming reservations.</p> : null}
-            {upcomingReservations.length ? (
-              <div className="list">
+          <article className="panel" aria-labelledby="reservations-heading">
+            <h2 id="reservations-heading"><CalendarDays size={17} aria-hidden="true" /> Reservations</h2>
+            {isLoading ? <p className="empty">Loading reservations...</p> : null}
+            {!isLoading && !upcomingReservations.length ? <p className="empty">No upcoming reservations.</p> : null}
+            {!isLoading && upcomingReservations.length ? (
+              <div className="list" role="list">
                 {upcomingReservations.map((row) => (
-                  <div key={row.id} className="list-row">
+                  <div key={row.id} className="list-row" role="listitem">
                     <div>
                       <strong>{row.ref_code || row.id.slice(0, 8)}</strong>
                       <p>{row.date} · {row.time_slot || '--'} · {row.party_size || 1} guests</p>

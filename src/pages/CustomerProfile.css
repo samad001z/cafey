@@ -76,12 +76,29 @@
   gap: 0.35rem;
   padding: 0 0.8rem;
   cursor: pointer;
+  transition: transform 150ms ease, box-shadow 150ms ease, border-color 150ms ease;
+  outline: none;
+}
+
+.cta:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(200, 133, 58, 0.25);
+}
+
+.cta:focus-visible {
+  outline: 2px solid rgba(200, 133, 58, 0.8);
+  outline-offset: 2px;
 }
 
 .cta.ghost {
   background: transparent;
   color: #f5edd6;
   border-color: rgba(200, 133, 58, 0.34);
+}
+
+.cta.ghost:hover {
+  border-color: rgba(200, 133, 58, 0.6);
+  background: rgba(200, 133, 58, 0.05);
 }
 
 .metrics-row {

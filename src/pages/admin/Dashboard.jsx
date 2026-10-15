@@ -7,7 +7,7 @@ import {
   LayoutDashboard,
   LogOut,
   MessageSquare,
-  MenuSquare,
+  MenuSquare, X,
   ReceiptText,
   Sparkles,
   Users,
@@ -1207,7 +1207,7 @@ export default function Dashboard() {
 
         {selectedOrder ? (
           <aside className="side-panel">
-            <button type="button" className="close" onClick={() => setSelectedOrder(null)}>x</button>
+            <button type="button" className="close" onClick={() => setSelectedOrder(null)} aria-label="Close order details"><X size={16} /></button>
             <h3>Order #{selectedOrder.id}</h3>
             <p>{branchNameById.get(selectedOrder.branch_id) || 'Branch'}</p>
             <p>Customer: {selectedOrder.customer?.full_name || 'Walk-in'}</p>

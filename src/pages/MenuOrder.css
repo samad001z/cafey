@@ -2453,3 +2453,28 @@
     margin: 4mm;
   }
 }
+
+.mo-cart-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.8rem;
+}
+
+.mo-cart-header h2 {
+  margin: 0;
+}
+
+.mo-clear-cart-btn {
+  background: transparent;
+  border: none;
+  color: #d07474;
+  cursor: pointer;
+  padding: 0.2rem;
+  display: flex;
+  align-items: center;
+}
+
+.mo-clear-cart-btn:hover {
+  color: #ff4d4f;
+}

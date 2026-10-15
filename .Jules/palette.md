@@ -1,0 +1,3 @@
+## 2026-07-07 - Add ARIA Labels to Dashboard Buttons
+**Learning:** Found several icon-only buttons in the staff and admin dashboards that were missing descriptive labels, making them inaccessible to screen readers, and some were lacking consistent visual icons (like using just an 'x' text instead of a standardized icon).
+**Action:** Applied 'aria-label' attributes with contextual descriptions (e.g., 'Decrease quantity for [item name]', 'Remove [item name] from cart') to icon-only buttons. Replaced simple text 'x' close buttons with consistent `X` icon components from lucide-react with appropriate aria-labels.

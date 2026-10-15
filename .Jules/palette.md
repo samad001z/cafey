@@ -1,0 +1,3 @@
+## 2024-05-24 - Form Submissions and Input Labels
+**Learning:** Wrapping search inputs and their corresponding buttons in a `<form>` element with an `onSubmit` handler and a `type="submit"` button enables native 'Enter' key submission, which is critical for keyboard accessibility and expected user behavior. Additionally, inputs wrapped in a `<label>` that only contain an icon require an explicit `aria-label` to be accessible to screen readers, as placeholders are insufficient.
+**Action:** Always wrap inputs and action buttons in a `<form>` for native submission, and always provide an `aria-label` for inputs that don't have visible text labels.

@@ -1417,7 +1417,10 @@ export default function MenuOrder() {
               </button>
             </div>
 
-            <div className="manual-entry">
+            <form className="manual-entry" onSubmit={(e) => {
+              e.preventDefault()
+              unlockWithManualTable()
+            }}>
               <label htmlFor="table-manual">Or enter table number manually</label>
               <input
                 id="table-manual"
@@ -1425,8 +1428,8 @@ export default function MenuOrder() {
                 onChange={(event) => setManualTableInput(event.target.value)}
                 placeholder="e.g. T12"
               />
-              <button type="button" onClick={unlockWithManualTable}>Continue to Menu</button>
-            </div>
+              <button type="submit">Continue to Menu</button>
+            </form>
 
             {showQrScanner ? (
               <div className="mo-qr-overlay" onClick={closeQrScanner}>
@@ -1452,27 +1455,33 @@ export default function MenuOrder() {
 
                   {scannerError ? <p className="mo-qr-error">{scannerError}</p> : null}
 
-                  <label>
-                    Manual QR payload
-                    <input
-                      type="text"
-                      value={manualQrValue}
-                      onChange={(event) => setManualQrValue(event.target.value)}
-                      placeholder="Paste table QR value/URL"
-                    />
-                  </label>
+                  <form onSubmit={(e) => {
+                    e.preventDefault()
+                    if (manualQrValue.trim()) {
+                      applyScannedQr(manualQrValue)
+                    }
+                  }}>
+                    <label>
+                      Manual QR payload
+                      <input
+                        type="text"
+                        value={manualQrValue}
+                        onChange={(event) => setManualQrValue(event.target.value)}
+                        placeholder="Paste table QR value/URL"
+                      />
+                    </label>
 
-                  <footer>
-                    <button type="button" onClick={closeQrScanner}>Cancel</button>
-                    <button
-                      type="button"
-                      className="next"
-                      disabled={!manualQrValue.trim()}
-                      onClick={() => applyScannedQr(manualQrValue)}
-                    >
-                      Use This QR
-                    </button>
-                  </footer>
+                    <footer>
+                      <button type="button" onClick={closeQrScanner}>Cancel</button>
+                      <button
+                        type="submit"
+                        className="next"
+                        disabled={!manualQrValue.trim()}
+                      >
+                        Use This QR
+                      </button>
+                    </footer>
+                  </form>
                 </article>
               </div>
             ) : null}

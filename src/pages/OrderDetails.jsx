@@ -432,7 +432,7 @@ export default function OrderDetails() {
           <p>Search by order ID or phone, then follow live prep stage and table context.</p>
         </header>
 
-        <div className="od-search-row">
+        <form className="od-search-row" onSubmit={(e) => { e.preventDefault(); trackByQuery(); }}>
           <label>
             <Search size={16} />
             <input
@@ -441,10 +441,10 @@ export default function OrderDetails() {
               placeholder="Enter Order ID or phone number"
             />
           </label>
-          <button type="button" onClick={trackByQuery} disabled={loading}>
+          <button type="submit" disabled={loading}>
             {loading ? 'Tracking...' : 'Track'}
           </button>
-        </div>
+        </form>
 
         {trackingOrder ? (
           <section className="od-tracking-card">

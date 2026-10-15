@@ -1,0 +1,3 @@
+## 2025-05-18 - Replacing Raw Text Controls with Icons + ARIA
+**Learning:** Using raw text characters like "x" for close buttons creates a confusing experience for screen reader users and inconsistent visual scaling.
+**Action:** Always use semantic SVG icons (like `lucide-react`) combined with explicit `aria-label` attributes for icon-only control buttons to ensure both visual consistency and clear accessibility semantics.

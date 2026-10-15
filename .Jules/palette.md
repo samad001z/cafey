@@ -1,0 +1,3 @@
+## 2025-02-18 - Native Form Submission for Inputs
+**Learning:** Users naturally press the 'Enter' key after typing in a single-input field (like a table number), but a simple `<div/>` with an `<input/>` and a `<button/>` doesn't natively support this. Missing this semantic structure creates an unexpected roadblock for keyboard users.
+**Action:** Always wrap actionable input fields and their submission buttons in a `<form>` element and use `type="submit"` on the button. This automatically enables 'Enter' key submission and improves accessibility semantics without writing custom keyboard event listeners.

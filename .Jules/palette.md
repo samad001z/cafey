@@ -1,0 +1,3 @@
+## 2024-05-18 - Semantic Icon Buttons
+**Learning:** Using raw text characters like "x" for close buttons creates inconsistent visual scaling across devices and lacks proper semantics for screen readers, reducing overall accessibility.
+**Action:** Replaced text character close buttons with semantic SVG icons (lucide-react) and explicit `aria-label` attributes to ensure robust visual display and proper accessibility semantics.

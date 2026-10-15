@@ -1108,14 +1108,14 @@ export default function Dashboard() {
                           </div>
 
                           <div className="qty-control">
-                            <button type="button" onClick={() => changeCounterItemQty(item.menu_item_id, -1)}>
+                            <button type="button" onClick={() => changeCounterItemQty(item.menu_item_id, -1)} aria-label="Decrease quantity">
                               <Minus size={14} />
                             </button>
                             <span>{item.qty}</span>
-                            <button type="button" onClick={() => changeCounterItemQty(item.menu_item_id, 1)}>
+                            <button type="button" onClick={() => changeCounterItemQty(item.menu_item_id, 1)} aria-label="Increase quantity">
                               <Plus size={14} />
                             </button>
-                            <button type="button" className="delete" onClick={() => removeCounterItem(item.menu_item_id)}>
+                            <button type="button" className="delete" onClick={() => removeCounterItem(item.menu_item_id)} aria-label="Remove item">
                               <Trash2 size={14} />
                             </button>
                           </div>
